@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuentro Jóvenes Diciembre 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+        }
+
+        .header-bg {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-bg::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .card {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .form-section {
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+            background-color: white;
+        }
+
+        .form-section:focus-within {
+            border-left-color: var(--accent);
+            background-color: #f8f9fa;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            margin-right: 12px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .compromise-box {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .compromise-box:hover {
+            transform: translateX(5px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 28px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        input,
+        textarea,
+        select {
+            border-radius: 10px !important;
+            padding: 12px 16px !important;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2) !important;
+            border-color: var(--primary) !important;
+        }
+
+        .toast {
+            visibility: hidden;
+            min-width: 250px;
+            margin-left: -125px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 10px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1000;
+            left: 50%;
+            bottom: 30px;
+            font-size: 17px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {
+                bottom: 0;
+                opacity: 0;
+            }
+
+            to {
+                bottom: 30px;
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeout {
+            from {
+                bottom: 30px;
+                opacity: 1;
+            }
+
+            to {
+                bottom: 0;
+                opacity: 0;
+            }
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .card {
+                border-radius: 12px;
+            }
+
+            .header-bg {
+                border-radius: 0 0 20px 20px;
+            }
+
+            .compromise-box {
+                padding: 15px;
+            }
+
+            .btn-primary {
+                width: 100%;
+                padding: 14px 28px;
+            }
+
+            input,
+            textarea,
+            select {
+                padding: 14px 16px !important;
+            }
+        }
+
+        /* Custom checkbox and radio */
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Animation for form sections */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Stagger animation delays */
+        .delay-1 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.3s;
+        }
+
+        .delay-4 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-5 {
+            animation-delay: 0.5s;
+        }
+
+        /* Floating animation for header elements */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+       
+    </style>
+</head>
+
+<body class="text-gray-800">
+    <!-- Header Section -->
+    <header class="header-bg text-white pt-8 pb-12">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-6">
+                <div class="text-2xl font-bold">Soy jóven ☺ </div>
+             
+            </div>
+
+            <div class="text-center floating">
+                <h1 class="text-3xl md:text-4xl font-bold mb-4">Encuentro Regional de SUR para jóvenes 2025</h1>
+                <div class="bg-white/20 backdrop-blur-sm inline-block px-6 py-3 rounded-2xl font-semibold mb-6">
+                    <i class="far fa-calendar-alt mr-2"></i>29 de Diciembre 2025 al 5 de enero 2026 
+                </div>
+                <p class="text-xl mb-6 max-w-2xl mx-auto">¡Una experiencia única para jóvenes! Conecta, aprende y
+                    diviértete en un ambiente increíble</p>
+
+                <div class="bg-white/10 inline-flex items-center px-4 py-2 rounded-full">
+                    <i class="fas fa-map-marker-alt mr-2"></i>
+                    <span>Marbella, Málaga Occidental
+                    </span>
+                </div>
+
+                <div class="mt-8">
+                    <a href="#formulario" class="btn-primary inline-flex items-center">
+                        <i class="fas fa-pencil-alt mr-2"></i>Inscríbete ahora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 -mt-8">
+        <div class="card bg-white">
+            <!-- Alert Section -->
+            <div id="info" class="bg-yellow-50 border-l-4 border-yellow-400 p-4 md:p-6">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 text-yellow-500 text-xl mt-1">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="font-medium text-yellow-800">
+                            FECHA LÍMITE: LUNES 14 DE DICIEMBRE 
+                        </p>
+                        <p class="text-sm text-yellow-700 mt-1">
+                            ¡Plazas limitadas! No esperes hasta el último momento.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Section -->
+            <div class="p-1 animate-fade-in">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-info-circle mr-3 text-blue-500"></i>Información importante
+                </h2>
+
+                <div class="bg-blue-50 p-5 rounded-xl mb-6 form-section delay-1">
+                    <h3 class="text-xl font-bold text-blue-800 mb-3 flex items-center">
+                        <i class="fas fa-clipboard-list mr-2"></i> Protocolo de inscripción
+                    </h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <span
+                                class="bg-blue-100 text-blue-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">1</span>
+                            <span>Prioridad para jóvenes del sur. Si quedan plazas, se abrirá a otras regiones.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span
+                                class="bg-blue-100 text-blue-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">2</span>
+                            <span>Contacto: Aurora Rey (674 410 605) o <span
+                                    class="text-blue-600">instituto.sur@bahai.es</span></span>
+                        </li>
+                        <li class="flex items-start">
+                            <span
+                                class="bg-blue-100 text-blue-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">3</span>
+                            <span>Para participantes internacional: <span
+                                    class="text-blue-600">aen.secretaria@bahai.es</span></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Compromisos Section -->
+                <div id="compromisos"
+                    class="form-section bg-gradient-to-r from-blue-600 to-purple-700 p-5 rounded-xl text-white delay-2">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center">
+                        <i class="fas fa-handshake mr-3"></i> Nuestros Compromisos
+                    </h2>
+
+                    <div class="space-y-4" id="compromises-container">
+                        <!-- Compromisos will be loaded here by JavaScript -->
+                    </div>
+
+                    <div class="flex items-center mt-6">
+                        <input type="checkbox" id="compromiso" name="compromiso" required
+                            class="h-5 w-5 text-blue-600 focus:ring-blue-500">
+                        <label for="compromiso" class="ml-3 block text-white font-medium">Acepto cumplir con los
+                            compromisos anteriores *</label>
+                    </div>
+                </div>
+
+                <!-- Form Section -->
+                <form id="inscripcionForm" class="space-y-6 mt-8 delay-3">
+                    <h2 id="formulario" class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <i class="fas fa-user-edit mr-3 text-blue-500"></i>Formulario de Inscripción
+                    </h2>
+
+                    <!-- Nombre -->
+                    <div class="form-section bg-gray-50 p-5 rounded-xl">
+                        <label for="nombre" class="block text-lg font-medium text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-user text-blue-500 mr-2"></i>Nombre completo *
+                        </label>
+                        <input type="text" id="nombre" name="nombre" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+
+                    <!-- Ciudad/Agrupación -->
+                    <div class="form-section bg-gray-50 p-5 rounded-xl">
+                        <label for="ciudad" class="block text-lg font-medium text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-city text-blue-500 mr-2"></i>Ciudad/Agrupación *
+                        </label>
+                        <input type="text" id="ciudad" name="ciudad" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+
+                    <!-- Edad -->
+                    <div class="form-section bg-gray-50 p-5 rounded-xl">
+                        <label for="edad" class="block text-lg font-medium text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-birthday-cake text-blue-500 mr-2"></i>Edad *
+                        </label>
+                        <input type="number" id="edad" name="edad" required min="13" max="90"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        <p class="text-sm text-gray-500 mt-2">Si tienes entre 15 y 18 años, necesitamos el
+                            consentimiento de tus padres/tutores.</p>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Email -->
+                        <div class="form-section bg-gray-50 p-5 rounded-xl">
+                            <label for="email" class="block text-lg font-medium text-gray-700 mb-2 flex items-center">
+                                <i class="fas fa-envelope text-blue-500 mr-2"></i>Email *
+                            </label>
+                            <input type="email" id="email" name="email" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+
+                        <!-- Teléfono -->
+                        <div class="form-section bg-gray-50 p-5 rounded-xl">
+                            <label for="telefono"
+                                class="block text-lg font-medium text-gray-700 mb-2 flex items-center">
+                                <i class="fas fa-phone text-blue-500 mr-2"></i>Teléfono *
+                            </label>
+                            <input type="tel" id="telefono" name="telefono" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+
+                    <!-- Alojamiento -->
+                    <div class="form-section bg-gray-50 p-5 rounded-xl">
+                        <label class="block text-lg font-medium text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-bed text-blue-500 mr-2"></i>¿Necesitas alojamiento? *
+                        </label>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <input type="radio" id="alojamiento_si" name="alojamiento" value="Sí, vengo de fuera"
+                                    class="h-5 w-5 text-blue-600 focus:ring-blue-500" required>
+                                <label for="alojamiento_si" class="ml-3 block text-gray-700">Sí, vengo de fuera</label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="radio" id="alojamiento_no" name="alojamiento"
+                                    value="No, vivo en Garrucha, Vera..."
+                                    class="h-5 w-5 text-blue-600 focus:ring-blue-500">
+                                <label for="alojamiento_no" class="ml-3 block text-gray-700">No, vivo en Garrucha,
+                                    Vera...</label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="radio" id="alojamiento_familia" name="alojamiento"
+                                    value="Sí y vengo con familia/hijos"
+                                    class="h-5 w-5 text-blue-600 focus:ring-blue-500">
+                                <label for="alojamiento_familia" class="ml-3 block text-gray-700">Sí y vengo con
+                                    familia/hijos</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cost Section -->
+                    <div class="form-section bg-blue-50 p-5 rounded-xl">
+                        <h2 class="text-xl font-bold text-blue-800 mb-3 flex items-center">
+                            <i class="fas fa-money-bill-wave mr-2"></i> Coste de la capacitación
+                        </h2>
+                        <p class="text-gray-700 mb-3">El precio por persona por día será:</p>
+                        <ul class="list-disc pl-5 mb-3 text-gray-700">
+                            <li><strong>Por día:</strong> 5€ (puede cambiar)</li>
+                            <li><strong>Por el encuentro entero + materiales:</strong> 50€ (puede cambiar)</li>
+                        </ul>
+                        <p class="text-gray-700 mb-3">Agradecemos que los pagos sean PREVIOS al encuentro para facilitar
+                            la organización.</p>
+
+                        <div class="bg-white p-4 rounded-lg mt-4">
+                            <p class="font-semibold text-blue-800">Ángel Green</p>
+                            <p class="flex items-center mt-2 text-gray-700">
+                                <i class="fas fa-mobile-alt mr-2 text-blue-600"></i>Bizum: +34 674 410 605
+                            </p>
+                            <p class="text-sm text-gray-600 mt-2">(Indica tu nombre en el concepto)</p>
+                        </div>
+
+                        <p class="text-sm text-gray-600 mt-4">Si necesitas apoyo económico, contacta con tu Asamblea
+                            Espiritual Local o con los organizadores.</p>
+                    </div>
+
+                    <!-- Alimentación -->
+                    <div class="form-section bg-gray-50 p-5 rounded-xl">
+                        <label class="block text-lg font-medium text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-utensils text-blue-500 mr-2"></i>Alimentación *
+                        </label>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <input type="radio" id="alimentacion_todo" name="alimentacion" value="Como de todo"
+                                    class="h-5 w-5 text-blue-600 focus:ring-blue-500" required>
+                                <label for="alimentacion_todo" class="ml-3 block text-gray-700">Como de todo</label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="radio" id="alimentacion_vegetariano" name="alimentacion"
+                                    value="Vegetariano" class="h-5 w-5 text-blue-600 focus:ring-blue-500">
+                                <label for="alimentacion_vegetariano"
+                                    class="ml-3 block text-gray-700">Vegetariano</label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="radio" id="alimentacion_gluten" name="alimentacion" value="Sin gluten"
+                                    class="h-5 w-5 text-blue-600 focus:ring-blue-500">
+                                <label for="alimentacion_gluten" class="ml-3 block text-gray-700">Sin gluten</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Intolerancias -->
+                    <div class="form-section bg-gray-50 p-5 rounded-xl">
+                        <label for="intolerancias"
+                            class="block text-lg font-medium text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-allergies text-blue-500 mr-2"></i>Intolerancias alimentarias
+                        </label>
+                        <textarea id="intolerancias" name="intolerancias" rows="2"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                            placeholder="Especifica cualquier intolerancia o alimento que no puedas comer"></textarea>
+                    </div>
+
+                    <!-- Cuestiones médicas -->
+                    <div class="form-section bg-gray-50 p-5 rounded-xl">
+                        <label for="medicas" class="block text-lg font-medium text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-first-aid text-blue-500 mr-2"></i>Cuestiones médicas y otras observaciones
+                        </label>
+                        <textarea id="medicas" name="medicas" rows="3"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                            placeholder="Información médica importante que debemos conocer"></textarea>
+                    </div>
+
+                    <!-- Captcha -->
+                    <div class="form-section bg-gray-50 p-5 rounded-xl">
+                        
+                        <label class="block text-lg font-medium text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-robot text-blue-500 mr-2"></i>Verificación de seguridad *
+                        </label>
+                        <div class="flex items-center space-x-4">
+                        <div class="captcha bg-blue-100 p-3 rounded-lg text-3xl font-bold text-center text-blue-800 tracking-widest w-32 flex-shrink-0"
+                            id="captcha"></div>
+                        <button type="button" id="regenera"
+                            class="mt-4 bg-blue-100 text-blue-800 px-4 py-2 text-3xl rounded-lg font-semibold hover:bg-blue-200 transition flex-shrink-0 ">
+                            <i class="fas fa-sync-alt mr-2"></i>
+                        </button>
+                    </div>
+                        <input type="text" id="captchaInput" name="captchaInput" placeholder="Introduce el código aquí"
+                            required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 mt-3" maxlength="4"  onkeyup="this.value = this.value.toUpperCase();">
+                    </div>
+
+                    <!-- Botón de envío -->
+                    
+                    <div class="text-center mt-8">
+                        <button type="submit" id="submitButton" class="btn-primary px-6 py-3 rounded-lg font-bold text-lg hover:opacity-90 transition">
+                            <i class="fas fa-paper-plane mr-2"></i>Enviar inscripción
+                        </button>
+                </form>
+
+                <!-- Footer -->
+                <div class="mt-8 pt-6 border-t border-gray-200 text-center text-gray-600">
+                    <p class="text-lg font-semibold">¡Te esperamos con mucha ilusión! 😊</p>
+                    <p class="mt-2">Para cualquier duda o consulta, contacta con la organización:</p>
+                    <p class="mt-1 text-blue-600">
+                        <i class="fas fa-envelope mr-2"></i>instituto.sur@bahai.es
+                    </p>
+                    <p class="mt-4 text-sm text-center">Encuentro Regional de SUR para jóvenes 2025</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+
+    <!-- Toast para mensajes -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Compromises data
+        const compromises = [
+            {
+                title: "Actuar con respeto y cortesía en todo momento",
+                items: [
+                    "Tratar a todos con amabilidad y procurar relacionarse en espíritu de amistad.",
+                    "Escuchar activamente y con consideración a los demás."
+                ]
+            },
+            {
+                title: "Ser agradecidos y considerados con los anfitriones",
+                items: [
+                    "Preguntar y respetar las normas de la casa donde te hospedas.",
+                    "Avisar con antelación si llegas tarde o necesitas algo.",
+                    "Ser ordenado, ayudar en lo posible y siempre agradecer."
+                ]
+            },
+            {
+                title: "Ser puntuales y responsables",
+                items: [
+                    "Llegar a tiempo a todo el programa, comidas y a las casas por la noche.",
+                    "Consultar con algún miembro del equipo organizador si necesitas ausentarte."
+                ]
+            },
+            {
+                title: "Promover un ambiente de unidad y colaboración",
+                items: [
+                    "Evitar murmuración, chismes, bromas o cualquier forma de exclusión.",
+                    "Incluir a todos en las conversaciones y actividades."
+                ]
+            },
+            {
+                title: "Mantener hábitos sanos",
+                items: [
+                    "Prohibido el uso de alcohol, drogas u otras sustancias nocivas.",
+                    "Cuidar el lenguaje y evitar expresiones ofensivas o inapropiadas."
+                ]
+            },
+            {
+                title: "Uso adecuado del entretenimiento y la música",
+                items: [
+                    "Música permitida en horarios apropiados y que no incomode a otros.",
+                    "Evitar contenido vulgar, agresivo o sexualizado."
+                ]
+            },
+            {
+                title: "Cuidar los espacios que usamos",
+                items: [
+                    "Mantener limpios y en orden el centro de estudios y las casas anfitrionas.",
+                    "Dejar todo en mejores condiciones de como lo encontramos."
+                ]
+            },
+            {
+                title: "Uso responsable del móvil y redes sociales",
+                items: [
+                    "No usar el móvil durante las sesiones de estudio y programas nocturnos o talleres.",
+                    "Compartir contenido que refleje la dignidad y el espíritu del encuentro."
+                ]
+            },
+            {
+                title: "Conducta respetuosa entre todos",
+                items: [
+                    "Mostrar amistad, sin comportamientos físicos inapropiados.",
+                    "Evitar situaciones que puedan generar incomodidad a otros o malas interpretaciones."
+                ]
+            },
+            {
+                title: "Aprovechar el espacio para crecer y aprender",
+                items: [
+                    "Participar activamente en las sesiones con mente abierta y aportar con generosidad.",
+                    "Cultivar actitudes de humildad, aprendizaje y servicio."
+                ]
+            }
+        ];
+         
+         
+        // Function to generate compromises HTML
+        function generateCompromises() {
+            const container = document.getElementById('compromises-container');
+            let html = '';
+
+            compromises.forEach((compromise, index) => {
+                html += `
+                    <div class="compromise-box">
+                        <h3 class="font-bold text-blue-800 text-lg flex items-start">
+                            <span class="step-number">${index + 1}</span>
+                            ${compromise.title}
+                        </h3>
+                        <ul class="mt-2 text-gray-700">
+                            ${compromise.items.map(item => `<li class="flex items-start mb-1"><span class="mr-2">•</span>${item}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Simple CAPTCHA implementation
+        function generateCaptcha() {
+            const characters = 'ABCDEFGHJKLMNPQRSTUVWXYZ123456789';
+            let captcha = '';
+            for (let i = 0; i < 4; i++) {
+                captcha += characters.charAt(Math.floor(Math.random() * characters.length));
+            }
+           
+
+            // Update CAPTCHA text and clear input
+            document.getElementById('captcha').textContent = captcha;
+            document.getElementById('captchaInput').value = ''; // Clear input on generation
+            document.getElementById('captchaInput').classList.remove('border-red-500'); // Remove error styling
+        }
+
+        // Function to validate the entered CAPTCHA
+        function validateCaptcha() {
+            const captchaInput = document.getElementById('captchaInput').value.toUpperCase(); // Get current input value
+            const captchaText = document.getElementById('captcha').textContent.toUpperCase(); // Get current CAPTCHA text
+            return captchaInput === captchaText; // Return true if valid, false otherwise
+                        
+        }
+
+               
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            generateCompromises();
+            validateCaptcha();
+            generateCaptcha();
+        });
+            // Regenerate CAPTCHA on button click
+            document.getElementById('regenera').addEventListener('click', generateCaptcha);
+
+            // Form submission
+            document.getElementById('inscripcionForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Validate that all required fields are completed
+                const requiredFields = document.querySelectorAll('[required]');
+                let valid = true;
+
+                requiredFields.forEach(field => {
+                    if (!field.value && field.type !== 'radio' && field.type !== 'checkbox') {
+                        field.classList.add('border-red-500');
+                        valid = false;
+                    } else {
+                        field.classList.remove('border-red-500');
+                    }
+                });
+
+                // Validate radio buttons
+                const alojamientoSelected = document.querySelector('input[name="alojamiento"]:checked');
+                const alimentacionSelected = document.querySelector('input[name="alimentacion"]:checked');
+
+                if (!alojamientoSelected) {
+                    document.querySelector('input[name="alojamiento"]').closest('.form-section').classList.add('border-red-500');
+                    valid = false;
+                }
+
+                if (!alimentacionSelected) {
+                    document.querySelector('input[name="alimentacion"]').closest('.form-section').classList.add('border-red-500');
+                    valid = false;
+                }
+
+                // Validate captcha
+                if (!validateCaptcha()) { // Use the new validation function
+                    showToast('Captcha incorrecto. Inténtalo de nuevo.', 'error');
+                    document.getElementById('captchaInput').classList.add('border-red-500');
+                    valid = false;
+                } else {
+                    document.getElementById('captchaInput').classList.remove('border-red-500');
+                }
+
+                if (valid) {
+                    // Recopilar datos del formulario
+                    const formData = new FormData();
+                    formData.append('nombre', document.getElementById('nombre').value);
+                    formData.append('ciudad', document.getElementById('ciudad').value);
+                    formData.append('edad', document.getElementById('edad').value);
+                    formData.append('email', document.getElementById('email').value);
+                    formData.append('telefono', document.getElementById('telefono').value);
+                    formData.append('alojamiento', document.querySelector('input[name="alojamiento"]:checked').value);
+                    formData.append('alimentacion', document.querySelector('input[name="alimentacion"]:checked').value);
+                    formData.append('intolerancias', document.getElementById('intolerancias').value);
+                    formData.append('medicas', document.getElementById('medicas').value);
+                    formData.append('compromiso', document.getElementById('compromiso').checked ? 'Sí' : 'No');
+
+                    // Simulate form submission (replace with actual submission code)
+                    document.getElementById('submitButton').disabled = true;
+                    document.getElementById('submitButton').innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Enviando...';
+
+                    const scriptURL = 'https://script.google.com/macros/s/AKfycbyZ42xohWd9z6qDjaLSw6kD2CLod0cOhU6xaxzxPFct2MEBGHj0ZD-03r3-jKWSyDn6/exec';
+
+                    fetch(scriptURL, {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(result => {
+                    if (result.success) {
+                        showToast('¡Inscripción enviada con éxito! Revisa tu email.', 'success');
+                        document.getElementById('inscripcionForm').reset();
+                        // Re-generate captcha after successful submission
+                        document.getElementById('regenera').click();
+                    } else {
+                        showToast('Error al enviar el formulario: ' + result.message, 'error');
+                    }
+                    document.getElementById('submitButton').disabled = false;
+                    document.getElementById('submitButton').innerHTML = '<i class="fas fa-paper-plane mr-2"></i>Enviar inscripción';
+                })
+                .catch(error => {
+                    showToast('Error al enviar el formulario: ' + error.message, 'error');
+                    document.getElementById('submitButton').disabled = false;
+                    document.getElementById('submitButton').innerHTML = '<i class="fas fa-paper-plane mr-2"></i>Enviar inscripción';
+                });
+            } else {
+                showToast('Por favor, completa todos los campos obligatorios y el captcha.', 'error');
+            }
+
+        });
+
+        // Show Toast function
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+
+            // Style according to type
+            if (type === 'success') {
+                toast.style.backgroundColor = '#10B981';
+            } else if (type === 'error') {
+                toast.style.backgroundColor = '#EF4444';
+            } else {
+                toast.style.backgroundColor = '#3B82F6';
+            }
+
+            toast.className = 'toast show';
+
+            // Hide after 3 seconds
+            setTimeout(function () {
+                toast.className = toast.className.replace('show', '');
+            }, 6000);
+        }
+ 
+    </script>
+</body>
+</html>
